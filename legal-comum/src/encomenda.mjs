@@ -1,7 +1,7 @@
 // Textos reutilizáveis para fechar uma encomenda à distância.
 //
 // Fontes: DL 7/2004, arts. 27.º (informação prévia: passos, arquivo do contrato, línguas, correcção de
-// erros), 28.º (termos contratuais), 29.º (aviso de recepção) e 31.º (termos armazenáveis); DL 24/2014,
+// erros), 28.º (termos contratuais), 29.º (aviso de receção) e 31.º (termos armazenáveis); DL 24/2014,
 // art. 5.º, n.º 4 (o botão diz sem ambiguidade que encomendar obriga a pagar), art. 6.º (confirmação em suporte duradouro),
 // arts. 10.º a 13.º (livre resolução de 14 dias), art. 17.º, n.º 1 (excepções) e Anexo, Parte B (formulário);
 // DL 152-D/2017, art. 13.º (retoma do usado).
@@ -19,7 +19,7 @@ import { telefoneTexto, tipoDeLinha } from './telefone.mjs';
 export const BOTAO_ENCOMENDA = 'Encomendar e pagar';
 
 /**
- * «Como se faz a encomenda»: os passos técnicos, a correcção de erros, o aviso de recepção, o arquivo do
+ * «Como se faz a encomenda»: os passos técnicos, a correcção de erros, o aviso de receção, o arquivo do
  * contrato, a língua e os termos armazenáveis (DL 7/2004, arts. 27.º a 31.º).
  * @param {object} [opcoes]
  * @param {'site'|'whatsapp'|'email'} [opcoes.canal='site']
@@ -56,7 +56,7 @@ export function COMO_SE_FAZ_A_ENCOMENDA({
     passo1,
     'Antes de confirmar, vê o resumo com os artigos, as quantidades, o preço total com IVA e os portes, e pode corrigir qualquer erro.',
     passo3 + pag,
-    `Recebe logo um aviso de recepção por email e, até ${esc(prazoConfirmacao)} e sempre antes da entrega, a confirmação da encomenda com as condições inteiras em anexo.`,
+    `Recebe logo um aviso de receção por email e, até ${esc(prazoConfirmacao)} e sempre antes da entrega, a confirmação da encomenda com as condições inteiras em anexo.`,
     `O contrato é feito em ${linguas.map(esc).join(' ou ')}. Guardamos a encomenda e a confirmação durante ${esc(arquivo)} e pode pedir-nos uma cópia a qualquer momento.`,
     urlTermos
       ? `As condições gerais podem ser guardadas e impressas: <a href="${esc(urlTermos)}">condições gerais</a>.`
@@ -66,28 +66,34 @@ export function COMO_SE_FAZ_A_ENCOMENDA({
 }
 
 const RETOMA = {
-  eee: 'Ao comprar um equipamento eléctrico ou electrónico novo, pode entregar-nos gratuitamente um equipamento usado equivalente (do mesmo tipo e com as mesmas funções); diga-nos ao encomendar.',
-  pilhas: 'Pode entregar-nos gratuitamente pilhas e acumuladores portáteis usados, sem obrigação de comprar; diga-nos ao encomendar.',
-  pneus: 'Ao comprar pneus novos, pode entregar-nos gratuitamente os pneus usados equivalentes; diga-nos ao encomendar.',
-  baterias: 'Ao comprar uma bateria nova, pode entregar-nos gratuitamente a bateria usada equivalente; diga-nos ao encomendar.',
+  eee: 'Ao comprar um equipamento elétrico ou eletrónico novo, pode entregar-nos gratuitamente um equipamento usado equivalente (do mesmo tipo e com as mesmas funções)',
+  pilhas: 'Pode entregar-nos gratuitamente pilhas e acumuladores portáteis usados, sem obrigação de comprar',
+  pneus: 'Ao comprar pneus novos, pode entregar-nos gratuitamente os pneus usados equivalentes',
+  baterias: 'Ao comprar uma bateria nova, pode entregar-nos gratuitamente a bateria usada equivalente',
 };
+/** Como o cliente nos diz que quer entregar o usado, quando o checkout tem onde o dizer. */
+const COMO_RETOMA = 'diga-nos ao encomendar';
 
 /**
  * O aviso de retoma gratuita do usado (DL 152-D/2017, art. 13.º).
  * @param {{ tipos: ('eee'|'pilhas'|'pneus'|'baterias')[] }} opcoes
  * @returns {string} texto simples; uma frase por tipo, com a fonte no fim
  */
-export function AVISO_RETOMA({ tipos = [] } = {}) {
+export function AVISO_RETOMA({ tipos = [], como } = {}) {
   if (!Array.isArray(tipos) || !tipos.length) throw new Error('AVISO_RETOMA precisa de tipos: ["eee", "pilhas", "pneus", "baterias"]');
   const frases = tipos.map((t) => {
     if (!RETOMA[t]) throw new Error(`Tipo de retoma desconhecido: ${t} (usa ${Object.keys(RETOMA).join(', ')})`);
-    return RETOMA[t];
+    // `como`: a frase que diz como se pede a retoma — por omissão «diga-nos ao encomendar», que só é
+    // verdade quando o checkout tem onde o dizer; senão, uma frase (ou uma por tipo) que o código cumpra,
+    // p. ex. «diga-nos por email, antes ou até 30 dias depois de receber a encomenda».
+    const c = (typeof como === 'string' ? como : como && como[t]) || COMO_RETOMA;
+    return `${RETOMA[t]}; ${c}.`;
   });
   return `${frases.join(' ')} (Decreto-Lei n.º 152-D/2017, art. 13.º)`;
 }
 
 export const LIVRE_RESOLUCAO =
-  'Tem 14 dias para desistir da compra sem dar justificação, a contar do dia em que recebe o bem (ou, nos serviços, do dia do contrato). Basta dizer-nos por email ou enviar o formulário de livre resolução; devolve o bem em 14 dias e nós reembolsamos tudo, incluindo os portes normais de envio, em 14 dias e pelo mesmo meio de pagamento (Decreto-Lei n.º 24/2014, arts. 10.º a 13.º).';
+  'Tem 14 dias para desistir da compra, a contar do dia em que recebe o bem (ou, nos serviços, do dia do contrato). Para desistir, diga-nos por email ou envie o formulário de livre resolução; devolva o bem em 14 dias e nós reembolsamos tudo, incluindo os portes normais de envio, em 14 dias e pelo mesmo meio de pagamento (Decreto-Lei n.º 24/2014, arts. 10.º a 13.º).';
 
 /** Só estas excepções se aplicam aos sites típicos; escolher cor, tamanho ou modelo do catálogo não é uma delas. */
 export const LIVRE_RESOLUCAO_EXCEPCOES = Object.freeze([
@@ -105,7 +111,7 @@ export const SEM_LIVRE_RESOLUCAO_LAZER =
 export const FORMULARIO_LIVRE_RESOLUCAO = `Formulário de livre resolução
 (Só deve preencher e devolver o presente formulário se quiser resolver o contrato)
 
-— Para [nome, endereço geográfico e endereço de correio electrónico do profissional]:
+— Para [nome, endereço geográfico e endereço de correio eletrónico do profissional]:
 — Pela presente comunico/comunicamos (*) que resolvo/resolvemos (*) o meu/nosso (*) contrato de compra e venda relativo ao seguinte bem/para a prestação do seguinte serviço (*):
 — Solicitado em (*)/recebido em (*):
 — Nome do(s) consumidor(es):
@@ -122,7 +128,7 @@ export const FORMULARIO_LIVRE_RESOLUCAO = `Formulário de livre resolução
  */
 export function formularioLivreResolucao({ nome, morada, email }) {
   if (!nome || !morada || !email) throw new Error('formularioLivreResolucao precisa de nome, morada e email do vendedor');
-  return FORMULARIO_LIVRE_RESOLUCAO.replace('[nome, endereço geográfico e endereço de correio electrónico do profissional]', `${nome}, ${morada}, ${email}`);
+  return FORMULARIO_LIVRE_RESOLUCAO.replace('[nome, endereço geográfico e endereço de correio eletrónico do profissional]', `${nome}, ${morada}, ${email}`);
 }
 
 function linhasArtigos(artigos) {
@@ -216,7 +222,7 @@ export function CONFIRMACAO_MODELO(encomenda = {}) {
     '',
     `Garantia: ${encomenda.garantia || GARANTIA_BENS}`,
     '',
-    `Reclamações: Livro de Reclamações Electrónico — ${LIVRO_URL}`,
+    `Reclamações: Livro de Reclamações Eletrónico — ${LIVRO_URL}`,
     '',
     `Resolução de litígios: ${ralTexto(encomenda.ral || {})}`,
     '',
