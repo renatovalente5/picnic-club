@@ -44,10 +44,15 @@ if [ "$rules" -gt 2000 ]; then
   exit 1
 fi
 
+# assets/painel.json (the photo thumbnails) is read by the panel, backoffice.picnicclub.pt, from another
+# origin (fetch without credentials): it needs Access-Control-Allow-Origin, which GitHub Pages sent on every
+# file. Without it the panel shows the photos without thumbnails, and says nothing.
 cat > _headers <<'H'
 /*
   X-Content-Type-Options: nosniff
   Referrer-Policy: strict-origin-when-cross-origin
+/assets/painel.json
+  Access-Control-Allow-Origin: *
 H
 
 echo "_redirects: ${rules} rules; _headers: $(grep -c '^/' _headers) rules"
