@@ -28,7 +28,7 @@ Written 2 Oct 2026. Client material and every decision behind this plan live in
 
 | Piece | What |
 |---|---|
-| This repo | public site: `content/*.json` + `media/` → `scripts/build.mjs` (Node, no dependencies) → `_site/` → GitHub Pages |
+| This repo | public site: `content/*.json` + `media/` → `scripts/build.mjs` (Node, no dependencies) → `_site/` → a files-only Cloudflare Worker, `picnic-club-site` (`.github/workflows/publish.yml`; GitHub Pages until 14 Dec 2026) |
 | Images | `scripts/images.py` (Pillow): AVIF + WebP + JPEG at fixed widths, cached in `.cache/` |
 | Video | `scripts/video.sh` (ffmpeg), run by hand; outputs committed under `media/video/` |
 | Panel | private repo `picnic-club-painel`: Cloudflare Worker at `backoffice.picnicclub.pt`, email codes, GitHub App that commits `content/` and `media/photos/`, and the English translations (Workers AI) |

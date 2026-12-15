@@ -1,11 +1,16 @@
-# Builds the Picnic Club website and publishes it on GitHub Pages.
+# Builds the Picnic Club website and publishes it on a files-only Cloudflare Worker (picnic-club-site,
+# on the route picnicclub.pt/*), since 14 Dec 2026: no site of Renato's stays on GitHub Pages (his
+# decision that day), and GitHub Pages served it until then.
 #
 # The site is LIVE on https://picnicclub.pt (since 5 Oct 2026): the production build (no --base)
-# writes the CNAME, lets search engines in, and refuses to publish example reviews. The custom
-# domain is set in Settings → Pages (and the DNS, in the picnicclub.pt zone on Cloudflare, points
-# the apex to GitHub Pages and www to renatovalente5.github.io, DNS only).
+# writes the CNAME, lets search engines in, and refuses to publish example reviews. Cloudflare: the
+# CLOUDFLARE_API_TOKEN secret and the CLOUDFLARE_ACCOUNT_ID and CLOUDFLARE_ZONE_ID variables
+# (Settings → Secrets and variables → Actions).
 #
-# Settings → Pages → Source must be "GitHub Actions".
+# TWO JOBS: «build» (no secrets: checks, builds, tests and packs _site into an artifact) and «deploy»
+# (the only one with the token: no checkout, checks the package, writes the wrangler config here and
+# publishes). A commit never reaches the token any other way. The panel (picnic-club-painel) follows
+# the runs of this file by its NAME, and a successful «deploy» job means «published»: keep both names.
 name: Publish site
 
 # Every push runs, docs included: the panel (picnic-club-painel) follows the run of each commit
@@ -21,7 +26,7 @@ permissions: {}
 
 # One publication at a time; a newer push cancels the one still running.
 concurrency:
-  group: pages
+  group: publish
   cancel-in-progress: true
 
 jobs:
@@ -56,22 +61,104 @@ jobs:
         id: indexnow
         continue-on-error: true
         run: node scripts/indexnow.mjs
-      - uses: actions/upload-pages-artifact@56afc609e74202658d3ffba0e8f6dda462b719fa # v3.0.1
+      # What GitHub Pages did on its own (/about → /about/, a folder serves its index.html) is now
+      # in _redirects.
+      - name: Prepare for Cloudflare
+        run: bash scripts/prepare-cloudflare.sh _site
+      - name: Pack the site
+        run: tar -czf site.tgz -C _site .
+      - name: Keep the built site
+        uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02 # v4
         with:
-          path: _site
+          name: site
+          path: site.tgz
+          if-no-files-found: error
+          retention-days: 7
 
   deploy:
     needs: build
     runs-on: ubuntu-latest
-    permissions:
-      pages: write
-      id-token: write
-    environment:
-      name: github-pages
-      url: ${{ steps.deployment.outputs.page_url }}
+    permissions: {}
     steps:
-      - id: deployment
-        uses: actions/deploy-pages@d6db90164ac5ed86f2b6aed7e0febac5b3c0c03e # v4.0.5
+      - uses: actions/setup-node@49933ea5288caeca8642d1e84afbd3f7d6820020 # v4.4.0
+        with:
+          node-version: 22
+      - name: Fetch the built site
+        uses: actions/download-artifact@d3f86a106a0bac45b974a628896c90dbdf5c8093 # v4
+        with:
+          name: site
+      - name: Prepare the site
+        env:
+          ZONE_ID: ${{ vars.CLOUDFLARE_ZONE_ID }}
+        run: |
+          set -euo pipefail
+          test "$(ls -A)" = "site.tgz" || { echo "the artifact holds more than site.tgz: $(ls -A | tr '\n' ' ')"; exit 1; }
+          tar -tzf site.tgz > names.txt
+          tar -tvzf site.tgz > kinds.txt
+          if grep -Eq '(^/|(^|/)\.\.(/|$))' names.txt; then echo "forbidden paths in the package"; exit 1; fi
+          if grep -Evq '^[-d]' kinds.txt; then echo "links or special files in the package"; grep -Ev '^[-d]' kinds.txt; exit 1; fi
+          rm names.txt kinds.txt
+          mkdir _site && tar -xzf site.tgz -C _site && rm site.tgz
+          test -f _site/index.html  || { echo "MISSING _site/index.html"; exit 1; }
+          test -f _site/404.html    || { echo "MISSING _site/404.html"; exit 1; }
+          test -f _site/_redirects  || { echo "MISSING _site/_redirects"; exit 1; }
+          test -z "$(find _site -name '*.md')" || { echo ".md must NOT be published"; exit 1; }
+          for x in .git .github scripts src content media docs _cliente legal-comum node_modules wrangler.json wrangler.jsonc wrangler.toml .dev.vars .env; do
+            test ! -e "_site/$x" || { echo "$x must NOT be published"; exit 1; }
+          done
+          [[ "${ZONE_ID:-}" =~ ^[0-9a-f]{32}$ ]] || { echo "CLOUDFLARE_ZONE_ID is missing or does not look like a zone id"; exit 1; }
+          # THE FILMS NEED RANGE REQUESTS: a Worker's files ignore Range (to «bytes=0-1» they answer 200
+          # with the whole file) and Safari on iOS only plays video served in ranges. This script (the
+          # ithos one) only runs on /assets/video/* (run_worker_first); everything else is served
+          # straight as a file. It reads the file through ASSETS (with _headers) and cuts ONE range;
+          # several, or a malformed one, get the whole file (RFC 9110, 14.2).
+          cat > intervalos.js <<'JS'
+          export default {
+            async fetch(request, env) {
+              const res = await env.ASSETS.fetch(request);
+              const metodo = request.method;
+              if (res.status !== 200 || (metodo !== 'GET' && metodo !== 'HEAD')) return res;
+              if (!new URL(request.url).pathname.startsWith('/assets/video/')) return res;
+              const h = new Headers(res.headers);
+              h.set('accept-ranges', 'bytes');
+              const pedido = request.headers.get('range');
+              const m = pedido ? /^bytes=(\d*)-(\d*)$/.exec(pedido.trim()) : null;
+              if (!m || (m[1] === '' && m[2] === '')) return new Response(metodo === 'HEAD' ? null : res.body, { status: 200, headers: h });
+              const cheio = metodo === 'HEAD' ? await env.ASSETS.fetch(new Request(request.url, { headers: request.headers })) : res;
+              const corpo = await cheio.arrayBuffer();
+              const total = corpo.byteLength;
+              let ini; let fim;
+              if (m[1] === '') { ini = Math.max(0, total - Number(m[2])); fim = total - 1; } else {
+                ini = Number(m[1]);
+                fim = m[2] === '' ? total - 1 : Math.min(Number(m[2]), total - 1);
+              }
+              if (ini > fim || ini >= total) return new Response(null, { status: 416, headers: { 'content-range': `bytes */${total}`, 'accept-ranges': 'bytes' } });
+              h.set('content-range', `bytes ${ini}-${fim}/${total}`);
+              h.set('content-length', String(fim - ini + 1));
+              return new Response(metodo === 'HEAD' ? null : corpo.slice(ini, fim + 1), { status: 206, headers: h });
+            },
+          };
+          JS
+          cat > wrangler.json <<JSON
+          {
+            "name": "picnic-club-site",
+            "compatibility_date": "2026-12-01",
+            "main": "intervalos.js",
+            "assets": { "directory": "./_site", "binding": "ASSETS", "run_worker_first": ["/assets/video/*"], "html_handling": "none", "not_found_handling": "404-page" },
+            "routes": [ { "pattern": "picnicclub.pt/*", "zone_id": "$ZONE_ID" } ],
+            "workers_dev": false,
+            "preview_urls": false
+          }
+          JSON
+          cat wrangler.json
+          echo "ok: $(find _site -type f | wc -l | tr -d ' ') files"
+      - name: Publish on Cloudflare
+        uses: cloudflare/wrangler-action@9acf94ace14e7dc412b076f2c5c20b8ce93c79cd # v3
+        with:
+          apiToken: ${{ secrets.CLOUDFLARE_API_TOKEN }}
+          accountId: ${{ vars.CLOUDFLARE_ACCOUNT_ID }}
+          wranglerVersion: '4.145.0'
+          command: deploy --config wrangler.json
       # Only now that the new pages are live: told earlier, Bing would fetch the old ones. 200 and
       # 202 are «accepted»; anything else is a warning, never a failure (the site is already live).
       - name: Tell Bing which pages changed (IndexNow)
