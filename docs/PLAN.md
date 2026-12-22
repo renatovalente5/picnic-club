@@ -14,7 +14,8 @@ Written 2 Oct 2026. Client material and every decision behind this plan live in
   by itself. The content's source is now Portuguese (see «Two languages» below); the code stays in
   English, the panel is in Portuguese.*
 - **No prices on the site.** Visitors enquire and get a quote.
-- **No newsletter, no discounts, no analytics, no cookies.** Google Business Profile (service area,
+- **No newsletter, no discounts, no cookies.** Visits are counted on the site itself since 22 Dec 2026
+  (`/visita`, R-Digital’s shared counter: no cookies, no IP address). Google Business Profile (service area,
   no address), Google Search Console and Bing Webmaster Tools; sitemap `lastmod` from git;
   IndexNow after each deploy.
 - **Reviews are written by clients on the site** and moderated by Ana in the panel. Example

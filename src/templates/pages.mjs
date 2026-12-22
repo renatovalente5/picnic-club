@@ -731,6 +731,7 @@ export function privacy(ctx) {
 <p><strong>Testemunhos.</strong> Quando escreve um testemunho, recebemos os vossos nomes, de onde são, a experiência, quando foi, o texto e o seu email. Só publicamos os nomes, o local e o texto com o seu consentimento (art. 6.º, n.º 1, alínea a)), que pode retirar a qualquer momento. O email nunca é publicado: usamo-lo para confirmar que o testemunho é seu. Podemos corrigir erros de escrita ou retirar dados pessoais, sem mudar o sentido.</p>
 <p><strong>Formulários dos nossos anúncios no Instagram e no Facebook.</strong> Se pedir uma proposta no formulário de um anúncio nosso no Instagram ou no Facebook, a Meta Platforms Ireland recolhe os dados que indicar (nome, telefone, email e as respostas ao formulário) e entrega-no-los. Guardamo-los numa folha de cálculo do Google, a que só acedem a Picnic Club e quem gere os nossos anúncios. Tratamo-los como os pedidos de proposta deste site: só para lhe responder e preparar a proposta (RGPD, art. 6.º, n.º 1, alínea b)), e apagamo-los nos mesmos prazos.</p>
 <p><strong>WhatsApp, email e telefone.</strong> Se nos contactar diretamente, usamos as suas mensagens para lhe responder.</p>
+<p><strong>Visitas ao site.</strong> Para saber quantas são, contamos as páginas vistas no próprio site, sem guardar nada no seu browser nem o endereço IP: só a página, de onde veio a visita (por exemplo, do Google) e o país. É o nosso interesse legítimo (art. 6.º, n.º 1, alínea f)).</p>
 <h2>Fotografias</h2>
 <p>${FRASE_FOTOGRAFIAS}</p>
 <h2>Durante quanto tempo os guardamos</h2>
@@ -755,6 +756,7 @@ export function privacy(ctx) {
 <p><strong>Reviews.</strong> When you write a review we receive your names, where you are from, the experience, when it was, your text and your email. We publish the names, the place and the text only with your consent (art. 6(1)(a)), which you can withdraw at any time. The email is never published; we use it to confirm the review is yours. We may correct typos or remove personal details, without changing what you say.</p>
 <p><strong>Forms in our Instagram and Facebook ads.</strong> If you ask for a proposal through the form in one of our Instagram or Facebook ads, Meta Platforms Ireland collects the details you give (name, phone, email and your answers) and passes them on to us. We keep them in a Google spreadsheet that only Picnic Club and the person who runs our ads can open. We treat them like the enquiries sent on this website: only to reply and prepare your proposal (GDPR art. 6(1)(b)), and we delete them on the same schedule.</p>
 <p><strong>WhatsApp, email and phone.</strong> If you contact us directly, we use your messages to reply.</p>
+<p><strong>Visits to this website.</strong> To know how many there are, we count the pages viewed on the website itself, without storing anything in your browser or keeping your IP address: only the page, where the visit came from (for example, Google) and the country. This is our legitimate interest (art. 6(1)(f)).</p>
 <h2>Photographs</h2>
 <p>We publish photographs of clients and of their proposals only with written permission, given for that purpose; you can withdraw it at any time by email.</p>
 <h2>How long we keep it</h2>
@@ -779,6 +781,7 @@ export function privacy(ctx) {
 <p><strong>Opiniones.</strong> Cuando escribe una opinión, recibimos sus nombres, de dónde son, la experiencia, cuándo fue, el texto y su email. Solo publicamos los nombres, el lugar y el texto con su consentimiento (art. 6, apartado 1, letra a)), que puede retirar en cualquier momento. El email nunca se publica: lo usamos para confirmar que la opinión es suya. Podemos corregir errores de escritura o retirar datos personales, sin cambiar el sentido.</p>
 <p><strong>Formularios de nuestros anuncios en Instagram y Facebook.</strong> Si solicita una propuesta en el formulario de uno de nuestros anuncios en Instagram o Facebook, Meta Platforms Ireland recoge los datos que indique (nombre, teléfono, email y sus respuestas) y nos los entrega. Los guardamos en una hoja de cálculo de Google a la que solo acceden Picnic Club y quien gestiona nuestros anuncios. Los tratamos como las solicitudes enviadas en este sitio: solo para responderle y preparar su propuesta (RGPD, art. 6, apartado 1, letra b)), y los borramos en los mismos plazos.</p>
 <p><strong>WhatsApp, email y teléfono.</strong> Si nos contacta directamente, usamos sus mensajes para responderle.</p>
+<p><strong>Visitas al sitio web.</strong> Para saber cuántas son, contamos las páginas vistas en el propio sitio, sin guardar nada en su navegador ni la dirección IP: solo la página, de dónde viene la visita (por ejemplo, de Google) y el país. Es nuestro interés legítimo (art. 6, apartado 1, letra f)).</p>
 <h2>Fotografías</h2>
 <p>Publicamos fotografías de clientes y de sus pedidas solo con autorización escrita, dada para este fin; puede retirarla en cualquier momento por email.</p>
 <h2>Durante cuánto tiempo los conservamos</h2>
@@ -803,6 +806,7 @@ export function privacy(ctx) {
 <p><strong>Avis.</strong> Lorsque vous écrivez un avis, nous recevons vos prénoms, votre provenance, l’expérience, sa date, votre texte et votre e-mail. Nous ne publions les prénoms, le lieu et le texte qu’avec votre consentement (art. 6, paragraphe 1, point a)), que vous pouvez retirer à tout moment. L’e-mail n’est jamais publié : nous l’utilisons pour confirmer que l’avis est bien le vôtre. Nous pouvons corriger les fautes d’orthographe ou retirer des données personnelles, sans en changer le sens.</p>
 <p><strong>Formulaires de nos publicités sur Instagram et Facebook.</strong> Si vous demandez une proposition via le formulaire de l’une de nos publicités sur Instagram ou Facebook, Meta Platforms Ireland recueille les informations que vous indiquez (nom, téléphone, e-mail et vos réponses) et nous les transmet. Nous les conservons dans une feuille de calcul Google, à laquelle seuls Picnic Club et la personne qui gère nos publicités ont accès. Nous les traitons comme les demandes envoyées sur ce site : uniquement pour vous répondre et préparer votre proposition (RGPD, art. 6, paragraphe 1, point b)), et nous les supprimons dans les mêmes délais.</p>
 <p><strong>WhatsApp, e-mail et téléphone.</strong> Si vous nous contactez directement, nous utilisons vos messages pour vous répondre.</p>
+<p><strong>Visites du site.</strong> Pour savoir combien il y en a, nous comptons les pages vues sur le site lui-même, sans rien conserver dans votre navigateur et sans garder votre adresse IP : seulement la page, la provenance de la visite (par exemple, Google) et le pays. C’est notre intérêt légitime (art. 6, paragraphe 1, point f)).</p>
 <h2>Photographies</h2>
 <p>Nous ne publions des photographies de clients et de leurs demandes qu’avec une autorisation écrite, donnée à cette fin ; vous pouvez la retirer à tout moment par e-mail.</p>
 <h2>Durée de conservation</h2>
@@ -823,13 +827,14 @@ export function privacy(ctx) {
 // The language a visitor chooses with the language switch is the one thing kept on their device
 // (site.js). It never leaves it, so it needs no consent; this page has to say so.
 export function cookies(ctx) {
+  const privacyPage = localize(ctx, '/privacy/');
   const text = {
     pt: () => ({
       title: 'Cookies',
       description: 'O site da Picnic Club não usa cookies nem rastreamento.',
       sections: html`
 <h2>Sem cookies, sem rastreamento</h2>
-<p>Este site não usa cookies, ferramentas de análise, píxeis de publicidade nem qualquer outra tecnologia de rastreamento. É por isso que não vê nenhum aviso de cookies.</p>
+<p>Este site não usa cookies, píxeis de publicidade nem qualquer outra tecnologia de rastreamento. É por isso que não vê nenhum aviso de cookies. As visitas contam-se no próprio site, sem guardar nada no seu browser: veja <a href="${privacyPage}">Privacidade</a>.</p>
 <p>A única coisa que pode guardar no seu aparelho é a língua que escolher, e só se a escolher no seletor de línguas (EN · PT · ES · FR): o seu browser lembra-se dela para que o site abra nessa língua da próxima vez. Essa escolha nunca sai do seu aparelho, e apagar os dados do site no browser remove-a.</p>
 <p>Os tipos de letra e as imagens são servidos pelo nosso próprio site. As ligações para o Instagram, o Facebook e o WhatsApp só o levam a esses serviços quando decide segui-las; a partir daí aplicam-se as políticas deles.</p>`,
     }),
@@ -838,7 +843,7 @@ export function cookies(ctx) {
       description: 'Picnic Club’s website uses no cookies and no tracking.',
       sections: html`
 <h2>No cookies, no tracking</h2>
-<p>This website does not use cookies, analytics, advertising pixels or any other tracking technology. That is why you see no cookie banner.</p>
+<p>This website does not use cookies, advertising pixels or any other tracking technology. That is why you see no cookie banner. Visits are counted on the website itself, without keeping anything in your browser: see <a href="${privacyPage}">Privacy</a>.</p>
 <p>The only thing it can keep on your device is your choice of language, and only if you make one with the language switch (EN · PT · ES · FR): your browser remembers it so the site opens in that language next time. It never leaves your device, and clearing your browser’s data for this site removes it.</p>
 <p>Our fonts and images are served from our own website. Links to Instagram, Facebook and WhatsApp only take you to those services when you choose to follow them; from then on their own policies apply.</p>`,
     }),
@@ -847,7 +852,7 @@ export function cookies(ctx) {
       description: 'El sitio web de Picnic Club no usa cookies ni seguimiento.',
       sections: html`
 <h2>Sin cookies, sin seguimiento</h2>
-<p>Este sitio web no usa cookies, herramientas de análisis, píxeles publicitarios ni ninguna otra tecnología de seguimiento. Por eso no ve ningún aviso de cookies.</p>
+<p>Este sitio web no usa cookies, píxeles publicitarios ni ninguna otra tecnología de seguimiento. Por eso no ve ningún aviso de cookies. Las visitas se cuentan en el propio sitio, sin guardar nada en su navegador: consulte <a href="${privacyPage}">Privacidad</a>.</p>
 <p>Lo único que puede guardar en su dispositivo es el idioma que elija, y solo si lo elige en el selector de idiomas (EN · PT · ES · FR): su navegador lo recuerda para que el sitio se abra en ese idioma la próxima vez. Esa elección nunca sale de su dispositivo, y borrar los datos del sitio en el navegador la elimina.</p>
 <p>Las fuentes y las imágenes las sirve nuestro propio sitio web. Los enlaces a Instagram, Facebook y WhatsApp solo le llevan a esos servicios cuando decide seguirlos; a partir de ahí se aplican sus políticas.</p>`,
     }),
@@ -856,7 +861,7 @@ export function cookies(ctx) {
       description: 'Le site de Picnic Club n’utilise ni cookies ni traceurs.',
       sections: html`
 <h2>Ni cookies, ni traceurs</h2>
-<p>Ce site n’utilise ni cookies, ni outils d’analyse, ni pixels publicitaires, ni aucune autre technologie de suivi. C’est pourquoi vous ne voyez aucun bandeau de cookies.</p>
+<p>Ce site n’utilise ni cookies, ni pixels publicitaires, ni aucune autre technologie de suivi. C’est pourquoi vous ne voyez aucun bandeau de cookies. Les visites sont comptées sur le site lui-même, sans rien conserver dans votre navigateur : voir <a href="${privacyPage}">Confidentialité</a>.</p>
 <p>La seule chose qu’il peut conserver sur votre appareil est la langue que vous choisissez, et seulement si vous la choisissez avec le sélecteur de langue (EN · PT · ES · FR) : votre navigateur s’en souvient pour que le site s’ouvre dans cette langue la prochaine fois. Ce choix ne quitte jamais votre appareil, et effacer les données du site dans votre navigateur le supprime.</p>
 <p>Nos polices et nos images sont servies par notre propre site. Les liens vers Instagram, Facebook et WhatsApp ne vous mènent vers ces services que si vous choisissez de les suivre ; leurs propres politiques s’appliquent alors.</p>`,
     }),

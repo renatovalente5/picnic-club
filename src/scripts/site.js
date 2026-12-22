@@ -1,4 +1,7 @@
 // Picnic Club — small progressive enhancements. Everything works without this file.
+/* The site's visits: the page and where people came from. No cookies, and nothing kept in the browser. Reloading or going back is not another visit. */
+try { if (!navigator.webdriver) navigator.sendBeacon('/visita', JSON.stringify({ c: location.pathname, o: /^(reload|back_forward)$/.test((performance.getEntriesByType('navigation')[0] || {}).type) ? location.hostname : document.referrer ? new URL(document.referrer).hostname : '' })); } catch (e) { /* counting never breaks the page */ }
+
 (() => {
   const root = document.documentElement;
   const motionOK = window.matchMedia('(prefers-reduced-motion: no-preference)').matches;

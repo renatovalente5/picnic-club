@@ -319,13 +319,14 @@ export function website(ctx) {
  * first and switch if they want). It runs before anything is drawn. An address in another language is
  * always left alone, a page reached from another page of the site too (so «Back» never gets stuck),
  * and nothing is written on the device here: site.js keeps the choice only when someone uses the switch.
+ * The visit is counted here, before moving on: the twin would see this very site as where people came from.
  */
 function languageRedirect(alternates) {
   // The twin's address is worked out from this one (whatever folder the site is served from:
   // the preview's /picnic-club, nothing on the domain), never from the site's configured URL.
   // hasOwnProperty, never «in»: a stored «constructor» would be found on the prototype.
   const twins = Object.fromEntries(LANGS.filter((l) => l !== 'en').map((l) => [l, alternates[l]]));
-  return raw(`<script>(function(){var p;try{p=localStorage.getItem('picnic-lang')}catch(e){}var w=${JSON.stringify(twins)};if(!p||!Object.prototype.hasOwnProperty.call(w,p))return;var r=document.referrer,o=location.origin;if(r&&r.slice(0,o.length)===o)return;var en=${JSON.stringify(alternates.en)},h=location.pathname;if(h.slice(-en.length)!==en)return;location.replace(h.slice(0,h.length-en.length)+w[p]+location.search+location.hash)})()</script>`);
+  return raw(`<script>(function(){var p;try{p=localStorage.getItem('picnic-lang')}catch(e){}var w=${JSON.stringify(twins)};if(!p||!Object.prototype.hasOwnProperty.call(w,p))return;var r=document.referrer,o=location.origin;if(r&&r.slice(0,o.length)===o)return;var en=${JSON.stringify(alternates.en)},h=location.pathname;if(h.slice(-en.length)!==en)return;try{if(!navigator.webdriver)navigator.sendBeacon('/visita',JSON.stringify({c:h,o:r?new URL(r).hostname:''}))}catch(e){}location.replace(h.slice(0,h.length-en.length)+w[p]+location.search+location.hash)})()</script>`);
 }
 
 /** The page shell. `page` = { path, alternates, title, description, image, body, hero, schema }. */
