@@ -735,7 +735,7 @@ export function privacy(ctx) {
 <h2>Fotografias</h2>
 <p>${FRASE_FOTOGRAFIAS}</p>
 <h2>Durante quanto tempo os guardamos</h2>
-<p>Os pedidos que não dão origem a uma reserva são apagados ao fim de 12 meses. Os registos das reservas são guardados durante o tempo que a lei exige. Os testemunhos ficam publicados até nos pedir que os retiremos. Um testemunho que não publicamos é apagado quando o recusamos, ou ao fim de 90 dias.</p>
+<p>Os pedidos que não dão origem a uma reserva são guardados enquanto fizerem falta para responder. Os registos das reservas são guardados durante o tempo que a lei exige. Os testemunhos ficam publicados até nos pedir que os retiremos. Um testemunho que não publicamos é apagado quando o recusamos, ou ao fim de 90 dias.</p>
 <h2>Quem nos ajuda</h2>
 <p>O site está alojado na Cloudflare (Cloudflare, Inc., Estados Unidos), os formulários são tratados pela Cloudflare (Cloudflare, Inc.), o nosso email é fornecido pela Hostinger e os pedidos dos formulários dos anúncios ficam numa folha de cálculo do Google (Google Ireland Limited). As transferências para fora da UE assentam no Quadro de Privacidade de Dados UE-EUA e nas cláusulas contratuais-tipo da Comissão Europeia. Se nos enviar mensagens por WhatsApp, Instagram ou Facebook, a Meta Platforms Ireland trata essas mensagens nos seus próprios termos.</p>
 <p>${FRASE_PAGINA_META}</p>
@@ -760,7 +760,7 @@ export function privacy(ctx) {
 <h2>Photographs</h2>
 <p>We publish photographs of clients and of their proposals only with written permission, given for that purpose; you can withdraw it at any time by email.</p>
 <h2>How long we keep it</h2>
-<p>Enquiries that do not become a booking are deleted after 12 months. Booking records are kept for as long as the law requires. Reviews stay published until you ask us to remove them. A review we do not publish is deleted when we decline it, or after 90 days.</p>
+<p>Enquiries that do not become a booking are kept for as long as we need them to reply. Booking records are kept for as long as the law requires. Reviews stay published until you ask us to remove them. A review we do not publish is deleted when we decline it, or after 90 days.</p>
 <h2>Who helps us</h2>
 <p>The website is hosted by Cloudflare (Cloudflare, Inc., United States), the forms are processed by Cloudflare (Cloudflare, Inc.), our email is provided by Hostinger, and the enquiries from our ad forms are kept in a Google spreadsheet (Google Ireland Limited). Transfers outside the EU rely on the EU–US Data Privacy Framework and the European Commission’s standard contractual clauses. If you message us on WhatsApp, Instagram or Facebook, Meta Platforms Ireland processes those messages under its own terms.</p>
 <p>We have a Facebook page and/or an Instagram profile. We and Meta Platforms Ireland Ltd. are joint controllers of the statistics of those pages (“Page Insights”), under Meta’s joint controller addendum: Meta is the primary controller, and it is to Meta that you can address requests about that data. What you post or send us on those platforms is also subject to Meta’s privacy policy.</p>
@@ -785,7 +785,7 @@ export function privacy(ctx) {
 <h2>Fotografías</h2>
 <p>Publicamos fotografías de clientes y de sus pedidas solo con autorización escrita, dada para este fin; puede retirarla en cualquier momento por email.</p>
 <h2>Durante cuánto tiempo los conservamos</h2>
-<p>Las solicitudes que no dan lugar a una reserva se borran al cabo de 12 meses. Los registros de las reservas se conservan durante el tiempo que exige la ley. Las opiniones permanecen publicadas hasta que nos pida que las retiremos. Una opinión que no publicamos se borra cuando la rechazamos, o al cabo de 90 días.</p>
+<p>Las solicitudes que no dan lugar a una reserva se conservan mientras hagan falta para responder. Los registros de las reservas se conservan durante el tiempo que exige la ley. Las opiniones permanecen publicadas hasta que nos pida que las retiremos. Una opinión que no publicamos se borra cuando la rechazamos, o al cabo de 90 días.</p>
 <h2>Quién nos ayuda</h2>
 <p>El sitio web está alojado en Cloudflare (Cloudflare, Inc., Estados Unidos), los formularios los gestiona Cloudflare (Cloudflare, Inc.), nuestro email lo proporciona Hostinger y las solicitudes de los formularios de los anuncios se guardan en una hoja de cálculo de Google (Google Ireland Limited). Las transferencias fuera de la UE se basan en el Marco de Privacidad de Datos UE-EE. UU. y en las cláusulas contractuales tipo de la Comisión Europea. Si nos escribe por WhatsApp, Instagram o Facebook, Meta Platforms Ireland trata esos mensajes según sus propias condiciones.</p>
 <p>Tenemos página en Facebook y/o perfil en Instagram. Las estadísticas de esas páginas («Page Insights») se tratan en régimen de corresponsabilidad con Meta Platforms Ireland Ltd., conforme al anexo de corresponsabilidad de Meta: Meta es la responsable principal y es a ella a quien puede dirigir las solicitudes sobre esos datos. Lo que publica o nos envía en esas plataformas se rige también por la política de privacidad de Meta.</p>
