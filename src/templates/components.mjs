@@ -1,6 +1,7 @@
 // Shared building blocks: images, links, header, footer and the page shell.
 import { html, raw, attrs } from './html.mjs';
 import { LANGS, LOCALE, localize, place, t } from './i18n.mjs';
+import { assinatura } from '../assinatura-r-digital.mjs';
 // The legal pieces every site of Renato's shares (legal-comum, installed by its instalar.mjs; the
 // copy and its version are in legal-comum/ and .legal-comum.json — never edited here).
 import { livroReclamacoes, notaChamada, numeroLegivel, telefoneHref, VERSAO } from '../../legal-comum/index.mjs';
@@ -264,6 +265,7 @@ export function footer(ctx) {
   <div class="wrap site-footer__legal">
     <p>© ${ctx.year} PICNIC CLUB®</p>
   </div>
+  ${raw(assinatura({ lingua: ctx.lang, tom: 'escuro' }))}
 </footer>`;
 }
 
