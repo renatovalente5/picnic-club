@@ -762,7 +762,7 @@ export function privacy(ctx) {
 <p><strong>WhatsApp, email and phone.</strong> If you contact us directly, we use your messages to reply.</p>
 <p><strong>Visits to this website.</strong> To know how many there are, we count the pages viewed on the website itself, without storing anything in your browser or keeping your IP address: only the page, where the visit came from (for example, Google) and the country. This is our legitimate interest (art. 6(1)(f)).</p>
 <h2>Photographs</h2>
-<p>We publish photographs of clients and of their proposals only with written permission, given for that purpose; you can withdraw it at any time by email.</p>
+<p>If you appear in a photograph on this website or on our social media and would like us to remove it, write to us.</p>
 <h2>How long we keep it</h2>
 <p>Enquiries that do not become a booking are kept for as long as we need them to reply. Booking records are kept for as long as the law requires. Reviews stay published until you ask us to remove them. A review we do not publish is deleted when we decline it, or after 90 days.</p>
 <h2>Who helps us</h2>
@@ -787,7 +787,7 @@ export function privacy(ctx) {
 <p><strong>WhatsApp, email y teléfono.</strong> Si nos contacta directamente, usamos sus mensajes para responderle.</p>
 <p><strong>Visitas al sitio web.</strong> Para saber cuántas son, contamos las páginas vistas en el propio sitio, sin guardar nada en su navegador ni la dirección IP: solo la página, de dónde viene la visita (por ejemplo, de Google) y el país. Es nuestro interés legítimo (art. 6, apartado 1, letra f)).</p>
 <h2>Fotografías</h2>
-<p>Publicamos fotografías de clientes y de sus pedidas solo con autorización escrita, dada para este fin; puede retirarla en cualquier momento por email.</p>
+<p>Si aparece en una fotografía de este sitio web o de nuestras redes y quiere que la retiremos, escríbanos.</p>
 <h2>Durante cuánto tiempo los conservamos</h2>
 <p>Las solicitudes que no dan lugar a una reserva se conservan mientras hagan falta para responder. Los registros de las reservas se conservan durante el tiempo que exige la ley. Las opiniones permanecen publicadas hasta que nos pida que las retiremos. Una opinión que no publicamos se borra cuando la rechazamos, o al cabo de 90 días.</p>
 <h2>Quién nos ayuda</h2>
@@ -812,7 +812,7 @@ export function privacy(ctx) {
 <p><strong>WhatsApp, e-mail et téléphone.</strong> Si vous nous contactez directement, nous utilisons vos messages pour vous répondre.</p>
 <p><strong>Visites du site.</strong> Pour savoir combien il y en a, nous comptons les pages vues sur le site lui-même, sans rien conserver dans votre navigateur et sans garder votre adresse IP : seulement la page, la provenance de la visite (par exemple, Google) et le pays. C’est notre intérêt légitime (art. 6, paragraphe 1, point f)).</p>
 <h2>Photographies</h2>
-<p>Nous ne publions des photographies de clients et de leurs demandes qu’avec une autorisation écrite, donnée à cette fin ; vous pouvez la retirer à tout moment par e-mail.</p>
+<p>Si vous apparaissez sur une photographie de ce site ou de nos réseaux et que vous souhaitez que nous la retirions, écrivez-nous.</p>
 <h2>Durée de conservation</h2>
 <p>Les demandes qui n’aboutissent pas à une réservation sont conservées tant qu’elles sont nécessaires pour vous répondre. Les dossiers de réservation sont conservés pendant la durée exigée par la loi. Les avis restent publiés jusqu’à ce que vous nous demandiez de les retirer. Un avis que nous ne publions pas est supprimé lorsque nous le refusons, ou au bout de 90 jours.</p>
 <h2>Nos prestataires</h2>
