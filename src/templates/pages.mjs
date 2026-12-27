@@ -660,6 +660,7 @@ export function terms(ctx) {
 <h2>Como funciona a reserva</h2>
 <p>Cada experiência PICNIC CLUB é feita à medida. Depois de nos contar os seus planos, enviamos-lhe uma proposta escrita com os pormenores e o preço total, com IVA incluído. A sua experiência fica confirmada quando aceita a proposta e faz o pagamento nela indicado.</p>
 <h2>Política de cancelamento</h2>
+<p>O prazo de 14 dias para desistir de uma compra à distância não se aplica aqui, porque são serviços de lazer com data marcada (Decreto-Lei n.º 24/2014, art. 17.º, n.º 1). Vale a política que se segue.</p>
 <p>${c.intro}</p>
 ${rules}
 <h2>Alteração de data</h2>
@@ -674,6 +675,7 @@ ${paragraphs(c.rescheduling)}
 <h2>How booking works</h2>
 <p>Every PICNIC CLUB experience is tailored. Once you tell us about your plans, we send you a written proposal with the details and the total price, VAT included. Your experience is confirmed once you accept the proposal and make the payment it sets out.</p>
 <h2>Cancellation policy</h2>
+<p>The 14-day right to withdraw from a distance purchase does not apply here, because these are leisure services for a set date (Portuguese Decree-Law 24/2014, article 17(1)). The policy below applies instead.</p>
 <p>${c.intro}</p>
 ${rules}
 <h2>Rescheduling</h2>
@@ -688,6 +690,7 @@ ${paragraphs(c.rescheduling)}
 <h2>Cómo funciona la reserva</h2>
 <p>Cada experiencia PICNIC CLUB se hace a medida. Cuando nos cuente sus planes, le enviaremos una propuesta por escrito con los detalles y el precio total, IVA incluido. Su experiencia queda confirmada cuando acepta la propuesta y realiza el pago que en ella se indica.</p>
 <h2>Política de cancelación</h2>
+<p>El plazo de 14 días para desistir de una compra a distancia no se aplica aquí, porque son servicios de ocio con fecha fijada (Decreto-Ley portugués 24/2014, art. 17, apartado 1). Se aplica la política que sigue.</p>
 <p>${c.intro}</p>
 ${rules}
 <h2>Cambio de fecha</h2>
@@ -702,6 +705,7 @@ ${paragraphs(c.rescheduling)}
 <h2>Comment se déroule la réservation</h2>
 <p>Chaque expérience PICNIC CLUB est conçue sur mesure. Une fois que vous nous avez parlé de vos projets, nous vous envoyons une proposition écrite avec les détails et le prix total, TVA comprise. Votre expérience est confirmée lorsque vous acceptez la proposition et effectuez le paiement qui y est indiqué.</p>
 <h2>Politique d’annulation</h2>
+<p>Le délai de rétractation de 14 jours prévu pour les achats à distance ne s’applique pas ici, car il s’agit de services de loisirs à date fixe (décret-loi portugais 24/2014, art. 17, paragraphe 1). C’est la politique ci-dessous qui s’applique.</p>
 <p>${c.intro}</p>
 ${rules}
 <h2>Changement de date</h2>
@@ -737,8 +741,8 @@ export function privacy(ctx) {
 <h2>Durante quanto tempo os guardamos</h2>
 <p>Os pedidos que não dão origem a uma reserva são guardados enquanto fizerem falta para responder. Os registos das reservas são guardados durante o tempo que a lei exige. Os testemunhos ficam publicados até nos pedir que os retiremos. Um testemunho que não publicamos é apagado quando o recusamos, ou ao fim de 90 dias.</p>
 <h2>Quem nos ajuda</h2>
-<p>O site está alojado na Cloudflare (Cloudflare, Inc., Estados Unidos), os formulários são tratados pela Cloudflare (Cloudflare, Inc.), o nosso email é fornecido pela Hostinger e os pedidos dos formulários dos anúncios ficam numa folha de cálculo do Google (Google Ireland Limited). As transferências para fora da UE assentam no Quadro de Privacidade de Dados UE-EUA e nas cláusulas contratuais-tipo da Comissão Europeia. Se nos enviar mensagens por WhatsApp, Instagram ou Facebook, a Meta Platforms Ireland trata essas mensagens nos seus próprios termos.</p>
-<p>${FRASE_PAGINA_META}</p>
+<p>O site está alojado na Cloudflare (Cloudflare, Inc., Estados Unidos), os formulários são tratados pela Cloudflare (Cloudflare, Inc.), o nosso email é fornecido pela Hostinger e os pedidos dos formulários dos anúncios ficam numa folha de cálculo do Google (Google Ireland Limited). As transferências para fora da UE assentam no Quadro de Privacidade de Dados UE-EUA e nas cláusulas contratuais-tipo da Comissão Europeia. Se nos enviar mensagens por WhatsApp, Instagram ou Facebook, a Meta Platforms Ireland trata essas mensagens nos seus próprios termos. O site e o painel são mantidos pela R-Digital (Portugal), como subcontratante (RGPD, art. 28.º).</p>
+<p>${FRASE_PAGINA_META.replace('página no Facebook e/ou perfil no Instagram', 'página no Facebook e perfil no Instagram')}</p>
 <p>Os ficheiros deste site estão num repositório público (GitHub), e o histórico desse repositório guarda as versões anteriores das páginas. Por isso, o que nos envia pelo formulário «Pedir proposta» e o seu email nunca entram no repositório; dos testemunhos, só entra o que publicamos com o seu consentimento (os nomes, o local e o texto).</p>
 <h2>Os seus direitos</h2>
 <p>Pode pedir o acesso aos seus dados, a sua retificação ou o seu apagamento, a limitação do tratamento ou opor-se a ele, e recebê-los num formato portável, escrevendo para ${mail}. Pode também apresentar reclamação à Comissão Nacional de Proteção de Dados, a CNPD (<a href="https://www.cnpd.pt">cnpd.pt</a>).</p>
@@ -762,8 +766,8 @@ export function privacy(ctx) {
 <h2>How long we keep it</h2>
 <p>Enquiries that do not become a booking are kept for as long as we need them to reply. Booking records are kept for as long as the law requires. Reviews stay published until you ask us to remove them. A review we do not publish is deleted when we decline it, or after 90 days.</p>
 <h2>Who helps us</h2>
-<p>The website is hosted by Cloudflare (Cloudflare, Inc., United States), the forms are processed by Cloudflare (Cloudflare, Inc.), our email is provided by Hostinger, and the enquiries from our ad forms are kept in a Google spreadsheet (Google Ireland Limited). Transfers outside the EU rely on the EU–US Data Privacy Framework and the European Commission’s standard contractual clauses. If you message us on WhatsApp, Instagram or Facebook, Meta Platforms Ireland processes those messages under its own terms.</p>
-<p>We have a Facebook page and/or an Instagram profile. We and Meta Platforms Ireland Ltd. are joint controllers of the statistics of those pages (“Page Insights”), under Meta’s joint controller addendum: Meta is the primary controller, and it is to Meta that you can address requests about that data. What you post or send us on those platforms is also subject to Meta’s privacy policy.</p>
+<p>The website is hosted by Cloudflare (Cloudflare, Inc., United States), the forms are processed by Cloudflare (Cloudflare, Inc.), our email is provided by Hostinger, and the enquiries from our ad forms are kept in a Google spreadsheet (Google Ireland Limited). Transfers outside the EU rely on the EU–US Data Privacy Framework and the European Commission’s standard contractual clauses. If you message us on WhatsApp, Instagram or Facebook, Meta Platforms Ireland processes those messages under its own terms. The website and its panel are maintained by R-Digital (Portugal), as a processor (GDPR art. 28).</p>
+<p>We have a Facebook page and an Instagram profile. We and Meta Platforms Ireland Ltd. are joint controllers of the statistics of those pages (“Page Insights”), under Meta’s joint controller addendum: Meta is the primary controller, and it is to Meta that you can address requests about that data. What you post or send us on those platforms is also subject to Meta’s privacy policy.</p>
 <p>The files of this website live in a public repository (GitHub), whose history keeps the earlier versions of the pages. For that reason, what you send us through the “Plan your experience” form and your email never enter the repository; of the reviews, only what we publish with your consent (the names, the place and the text) does.</p>
 <h2>Your rights</h2>
 <p>You can ask to access, correct or delete your data, to restrict or object to its use, and to receive it in a portable format, by writing to ${mail}. You can also complain to the Portuguese data protection authority, CNPD (<a href="https://www.cnpd.pt">cnpd.pt</a>).</p>
@@ -787,8 +791,8 @@ export function privacy(ctx) {
 <h2>Durante cuánto tiempo los conservamos</h2>
 <p>Las solicitudes que no dan lugar a una reserva se conservan mientras hagan falta para responder. Los registros de las reservas se conservan durante el tiempo que exige la ley. Las opiniones permanecen publicadas hasta que nos pida que las retiremos. Una opinión que no publicamos se borra cuando la rechazamos, o al cabo de 90 días.</p>
 <h2>Quién nos ayuda</h2>
-<p>El sitio web está alojado en Cloudflare (Cloudflare, Inc., Estados Unidos), los formularios los gestiona Cloudflare (Cloudflare, Inc.), nuestro email lo proporciona Hostinger y las solicitudes de los formularios de los anuncios se guardan en una hoja de cálculo de Google (Google Ireland Limited). Las transferencias fuera de la UE se basan en el Marco de Privacidad de Datos UE-EE. UU. y en las cláusulas contractuales tipo de la Comisión Europea. Si nos escribe por WhatsApp, Instagram o Facebook, Meta Platforms Ireland trata esos mensajes según sus propias condiciones.</p>
-<p>Tenemos página en Facebook y/o perfil en Instagram. Las estadísticas de esas páginas («Page Insights») se tratan en régimen de corresponsabilidad con Meta Platforms Ireland Ltd., conforme al anexo de corresponsabilidad de Meta: Meta es la responsable principal y es a ella a quien puede dirigir las solicitudes sobre esos datos. Lo que publica o nos envía en esas plataformas se rige también por la política de privacidad de Meta.</p>
+<p>El sitio web está alojado en Cloudflare (Cloudflare, Inc., Estados Unidos), los formularios los gestiona Cloudflare (Cloudflare, Inc.), nuestro email lo proporciona Hostinger y las solicitudes de los formularios de los anuncios se guardan en una hoja de cálculo de Google (Google Ireland Limited). Las transferencias fuera de la UE se basan en el Marco de Privacidad de Datos UE-EE. UU. y en las cláusulas contractuales tipo de la Comisión Europea. Si nos escribe por WhatsApp, Instagram o Facebook, Meta Platforms Ireland trata esos mensajes según sus propias condiciones. El sitio web y su panel los mantiene R-Digital (Portugal), como encargada del tratamiento (RGPD, art. 28).</p>
+<p>Tenemos página en Facebook y perfil en Instagram. Las estadísticas de esas páginas («Page Insights») se tratan en régimen de corresponsabilidad con Meta Platforms Ireland Ltd., conforme al anexo de corresponsabilidad de Meta: Meta es la responsable principal y es a ella a quien puede dirigir las solicitudes sobre esos datos. Lo que publica o nos envía en esas plataformas se rige también por la política de privacidad de Meta.</p>
 <p>Los archivos de este sitio web están en un repositorio público (GitHub), cuyo historial guarda las versiones anteriores de las páginas. Por eso, lo que nos envía mediante el formulario «Solicitar propuesta» y su email nunca entran en el repositorio; de las opiniones, solo entra lo que publicamos con su consentimiento (los nombres, el lugar y el texto).</p>
 <h2>Sus derechos</h2>
 <p>Puede solicitar el acceso a sus datos, su rectificación o su supresión, la limitación del tratamiento u oponerse a él, y recibirlos en un formato portable, escribiendo a ${mail}. También puede presentar una reclamación ante la autoridad portuguesa de protección de datos, la CNPD (<a href="https://www.cnpd.pt">cnpd.pt</a>).</p>
@@ -812,8 +816,8 @@ export function privacy(ctx) {
 <h2>Durée de conservation</h2>
 <p>Les demandes qui n’aboutissent pas à une réservation sont conservées tant qu’elles sont nécessaires pour vous répondre. Les dossiers de réservation sont conservés pendant la durée exigée par la loi. Les avis restent publiés jusqu’à ce que vous nous demandiez de les retirer. Un avis que nous ne publions pas est supprimé lorsque nous le refusons, ou au bout de 90 jours.</p>
 <h2>Nos prestataires</h2>
-<p>Le site est hébergé par Cloudflare (Cloudflare, Inc., États-Unis), les formulaires sont traités par Cloudflare (Cloudflare, Inc.), notre messagerie est fournie par Hostinger et les demandes issues des formulaires de nos publicités sont conservées dans une feuille de calcul Google (Google Ireland Limited). Les transferts hors de l’UE reposent sur le cadre de protection des données UE–États-Unis et sur les clauses contractuelles types de la Commission européenne. Si vous nous écrivez sur WhatsApp, Instagram ou Facebook, Meta Platforms Ireland traite ces messages selon ses propres conditions.</p>
-<p>Nous avons une page Facebook et/ou un profil Instagram. Les statistiques de ces pages (« Page Insights ») sont traitées en responsabilité conjointe avec Meta Platforms Ireland Ltd., selon l’addendum de responsabilité conjointe de Meta : Meta en est la responsable principale et c’est à elle que vous pouvez adresser vos demandes concernant ces données. Ce que vous publiez ou nous envoyez sur ces plateformes relève aussi de la politique de confidentialité de Meta.</p>
+<p>Le site est hébergé par Cloudflare (Cloudflare, Inc., États-Unis), les formulaires sont traités par Cloudflare (Cloudflare, Inc.), notre messagerie est fournie par Hostinger et les demandes issues des formulaires de nos publicités sont conservées dans une feuille de calcul Google (Google Ireland Limited). Les transferts hors de l’UE reposent sur le cadre de protection des données UE–États-Unis et sur les clauses contractuelles types de la Commission européenne. Si vous nous écrivez sur WhatsApp, Instagram ou Facebook, Meta Platforms Ireland traite ces messages selon ses propres conditions. Le site et son panneau de gestion sont maintenus par R-Digital (Portugal), en tant que sous-traitant (RGPD, art. 28).</p>
+<p>Nous avons une page Facebook et un profil Instagram. Les statistiques de ces pages (« Page Insights ») sont traitées en responsabilité conjointe avec Meta Platforms Ireland Ltd., selon l’addendum de responsabilité conjointe de Meta : Meta en est la responsable principale et c’est à elle que vous pouvez adresser vos demandes concernant ces données. Ce que vous publiez ou nous envoyez sur ces plateformes relève aussi de la politique de confidentialité de Meta.</p>
 <p>Les fichiers de ce site se trouvent dans un dépôt public (GitHub), dont l’historique conserve les versions antérieures des pages. C’est pourquoi ce que vous nous envoyez par le formulaire « Demander une proposition » et votre e-mail n’entrent jamais dans le dépôt ; des avis, seul ce que nous publions avec votre consentement (les prénoms, le lieu et le texte) y entre.</p>
 <h2>Vos droits</h2>
 <p>Vous pouvez demander l’accès à vos données, leur rectification ou leur effacement, la limitation de leur traitement ou vous y opposer, et les recevoir dans un format portable, en écrivant à ${mail}. Vous pouvez aussi introduire une réclamation auprès de l’autorité portugaise de protection des données, la CNPD (<a href="https://www.cnpd.pt">cnpd.pt</a>).</p>
