@@ -285,7 +285,7 @@ ${pageHero(ctx, { photo: e.hero, eyebrow: t(ctx, 'experience.eyebrow'), title: e
   </div>
   <figure class="single" data-reveal>${picture(ctx, e.gallery[0], { sizes: '(min-width: 900px) 50vw, 100vw' })}</figure>
 </section>
-${e.options ? html`<section class="options" aria-labelledby="options-${e.id}">
+${e.options?.length ? html`<section class="options" aria-labelledby="options-${e.id}">
   <div class="wrap">
     <h2 class="display" id="options-${e.id}">${t(ctx, 'experience.options')}</h2>
     <ul class="options__list">${e.options.map((o) => html`<li class="option"><h3 class="display option__name">${o.name}</h3><p>${o.text}</p></li>`)}</ul>
@@ -299,20 +299,20 @@ ${e.options ? html`<section class="options" aria-labelledby="options-${e.id}">
   </div>
   <ul class="ticks">${e.included.map((i) => html`<li>${i}</li>`)}</ul>
 </section>
-${e.howItWorks ? html`<section class="steps wrap" aria-labelledby="steps-${e.id}">
+${e.howItWorks?.length ? html`<section class="steps wrap" aria-labelledby="steps-${e.id}">
   <h2 class="display" id="steps-${e.id}">${t(ctx, 'experience.steps')}</h2>
   <ol class="steps__list" role="list">${e.howItWorks.map((s) => html`<li class="step"><h3 class="step__title">${s.title}</h3><p>${s.text}</p></li>`)}</ol>
 </section>` : ''}
 <section class="gallery wrap" aria-label="${t(ctx, 'experience.gallery')}">
   <ul class="gallery__grid">${e.gallery.slice(1).map((p, i) => html`<li class="gallery__item gallery__item--${(i % 5) + 1}" data-reveal>${picture(ctx, p, { sizes: '(min-width: 900px) 45vw, 100vw' })}</li>`)}</ul>
 </section>
-<section class="extras wrap" aria-labelledby="extras-${e.id}">
-  <div>
+<section class="extras wrap" aria-labelledby="${e.addOns.length ? 'extras' : 'where'}-${e.id}">
+  ${e.addOns.length ? html`<div>
     <h2 class="eyebrow" id="extras-${e.id}">${t(ctx, 'experience.addOns')}</h2>
     <ul class="inline-list">${e.addOns.map((a) => html`<li>${a}</li>`)}</ul>
-  </div>
+  </div>` : ''}
   <div>
-    <h2 class="eyebrow">${t(ctx, 'experience.where')}</h2>
+    <h2 class="eyebrow" id="where-${e.id}">${t(ctx, 'experience.where')}</h2>
     <ul class="inline-list">${e.locations.map((a) => html`<li>${place(ctx, a)}</li>`)}</ul>
     <p class="extras__note">${ctx.site.areasNote}</p>
     ${e.weather ? html`<p class="extras__note">${e.weather}</p>` : ''}

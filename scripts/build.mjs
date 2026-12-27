@@ -389,6 +389,19 @@ function main() {
   // The IndexNow key, public by design (src/lib/indexnow.mjs): just the key, no newline.
   if (PRODUCTION) fs.writeFileSync(path.join(OUT, `${INDEXNOW_KEY}.txt`), INDEXNOW_KEY);
 
+  // THE PANEL'S PICTURES (backoffice.picnicclub.pt), at an address that never changes: for every photo of
+  // the library, used on a page or not, and for the films' posters, assets/painel/miniatura-<name>.webp (the
+  // smallest) and assets/painel/grande-<name>.webp (the largest up to 1200 px). The pages use the ones with
+  // the hash in the name; the panel knows only the name.
+  const painel = path.join(OUT, 'assets', 'painel');
+  fs.mkdirSync(painel, { recursive: true });
+  for (const [name, m] of Object.entries(images)) {
+    if (m.kind !== 'photo' && m.kind !== 'poster') continue;
+    const copy = (w, as) => fs.copyFileSync(path.join(OUT, 'assets', 'img', `${name}-${m.hash}-${w}.webp`), path.join(painel, `${as}-${name}.webp`));
+    copy(m.widths[0], 'miniatura');
+    copy(m.widths.filter((w) => w <= 1200).at(-1) ?? m.widths[0], 'grande');
+  }
+
   // Images in the manifest that no page uses are not published — except, for a photo, its smallest
   // WebP: the panel shows the whole library from assets/painel.json (one small picture of each photo,
   // its size and its focus point), used or not.

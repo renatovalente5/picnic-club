@@ -14,7 +14,8 @@ import fs from 'node:fs';
 import path from 'node:path';
 import { fileURLToPath } from 'node:url';
 
-import { problemas, mudancasBloqueadas, nifValido, FOTOS_DO_DESENHO, fotosUsadas } from '../src/lib/regras.mjs';
+import { problemas, mudancasBloqueadas, nifValido, telefoneValido, FOTOS_DO_DESENHO, fotosUsadas } from '../src/lib/regras.mjs';
+import { notaChamada, numeroLegivel } from '../legal-comum/index.mjs';
 import { aplicar, campos, resumo, validar, padroesDe, traduzivel, caminhoDaTraducao } from '../src/lib/traduziveis.mjs';
 
 const ROOT = path.resolve(path.dirname(fileURLToPath(import.meta.url)), '..');
@@ -143,6 +144,20 @@ test('rules: a wrong NIF, a missing photo, an empty required text, a bad link', 
   ]);
 });
 
+test('rules: a phone number the page can write, with what the call costs', () => {
+  const escreve = (n) => { try { return Boolean(notaChamada(n) && numeroLegivel(n)); } catch { return false; } };
+  for (const n of ['912345678', '+351 912 345 678', '00351 253 123 456', '351 800 123 456', '(253) 123-456', '253.123.456']) {
+    assert.ok(telefoneValido(n), n);
+    assert.ok(escreve(n), `legal-comum: ${n}`);
+  }
+  for (const n of ['', '12345678', '+44 20 7946 0958', '707 123 456', '312 345 678', '+351 91234567', 'abc', '9123456789', null]) {
+    assert.ok(!telefoneValido(n), String(n));
+    const f = files();
+    f['site.json'] = { ...f['site.json'], phone: n };
+    assert.deepEqual(bloqueios(f).map((p) => p.chave), ['site.json|phone|telefone'], String(n));
+  }
+});
+
 test('rules: a photo described but not on disk, and a photo on disk with no description', () => {
   const f = files();
   f['photos.json']['foto-fantasma'] = { alt: 'Algo', focus: '50% 50%' };
@@ -174,6 +189,15 @@ if (fs.existsSync(path.join(ROOT, '_site/assets/img'))) test('every photo a page
   for (const nome of FOTOS) {
     if (!manifesto[nome]) continue;
     assert.equal(usadas.has(nome), publicadas.has(nome), `${nome}: used ${usadas.has(nome)}, published ${publicadas.has(nome)}`);
+  }
+});
+
+if (fs.existsSync(path.join(ROOT, '_site/assets/img'))) test('the panel finds a small and a large picture of every photo and film, by name', () => {
+  const posters = fs.readdirSync(path.join(ROOT, 'media/video')).filter((f) => /-poster\.(jpg|png|webp)$/.test(f)).map((f) => f.replace(/\.\w+$/, ''));
+  assert.ok(posters.length > 0);
+  for (const nome of [...FOTOS, ...posters]) for (const t of ['miniatura', 'grande']) {
+    const f = path.join(ROOT, `_site/assets/painel/${t}-${nome}.webp`);
+    assert.ok(fs.existsSync(f) && fs.statSync(f).size > 500, `${t}-${nome}`);
   }
 });
 

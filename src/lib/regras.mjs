@@ -46,6 +46,10 @@ export function nifValido(nif) {
 }
 
 export const emailValido = (s) => typeof s === 'string' && s.length <= 254 && /^[^@\s]{1,64}@[^@\s]{1,190}\.[^@\s]{2,}$/.test(s.trim());
+/* The page writes what a call costs beside the number (the law asks for it), and knows only Portuguese mobiles
+   (9…), landlines (2…) and free numbers (800…), with or without +351 (legal-comum, notaChamada). Any other
+   number stopped the build. */
+export const telefoneValido = (s) => /^(?:(?:\+|00)?351)?(?:[29]\d{8}|800\d{6})$/.test(String(s ?? '').replace(/[\s().-]/g, ''));
 export const urlValido = (s) => { try { const u = new URL(s); return u.protocol === 'https:' && !s.includes(' '); } catch { return false; } };
 export const dataValida = (s) => /^\d{4}-\d{2}-\d{2}$/.test(s ?? '') && !Number.isNaN(Date.parse(`${s}T00:00:00Z`)) && new Date(`${s}T00:00:00Z`).toISOString().startsWith(s);
 export const focoValido = (s) => /^(\d{1,3})% (\d{1,3})%$/.test(s ?? '') && s.split(' ').every((x) => Number(x.slice(0, -1)) <= 100);
@@ -112,8 +116,7 @@ export function problemas(ficheiros, { fotos = new Set(), filmes = new Set() } =
     const f = 'site.json';
     texto(f, s, 'tagline', 'Frase da marca');
     if (!emailValido(s.email)) bloqueia(f, 'email', 'email', 'Email: escreva um endereço completo, como hello@picnicclub.pt.');
-    const tel = String(s.phone ?? '').replace(/[\s()-]/g, '');
-    if (!/^\+?\d{9,15}$/.test(tel)) bloqueia(f, 'phone', 'telefone', 'Telefone: escreva o número com o indicativo, como +351 918 721 042.');
+    if (!telefoneValido(s.phone)) bloqueia(f, 'phone', 'telefone', 'Telefone: escreva um número português, como +351 912 345 678 (o site diz ao lado quanto custa a chamada).');
     if (!/^\d{9,15}$/.test(String(s.whatsapp ?? ''))) bloqueia(f, 'whatsapp', 'whatsapp', 'WhatsApp: escreva só os algarismos, com o indicativo e sem o «+» (351918721042).');
     texto(f, s, 'whatsappMessage', 'Mensagem do WhatsApp');
     if (vazio(s.instagram?.handle) || !String(s.instagram.handle).startsWith('@')) bloqueia(f, 'instagram.handle', 'instagram', 'Instagram: o nome começa por «@» (@picnicclub.pt).');
