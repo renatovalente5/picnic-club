@@ -225,6 +225,10 @@ test('locked fields: addresses, codes, films, and reviews that did not come from
   const fotos = { a: { alt: 'A', from: 'x.jpg' } };
   assert.deepEqual(mudancasBloqueadas('photos.json', fotos, { a: { alt: 'Outra', from: 'x.jpg' } }), []);
   assert.deepEqual(mudancasBloqueadas('photos.json', fotos, { a: { alt: 'A', from: 'y.jpg' } }).map((x) => x.motivo), ['origem']);
+  /* A file put there by hand, in another shape: nothing breaks (the rules say what is wrong with it). */
+  for (const f of ['site.json', 'home.json', 'story.json', 'press.json', 'reviews.json', 'policies.json', 'photos.json', 'experiences/private-events.json'])
+    for (const mau of [null, undefined, [], 'text', 42, {}, { items: 'text', gallery: 'text' }, { items: {}, gallery: { items: {} } }, { items: [null, 1], gallery: { items: [null, 'x'] } }])
+      for (const [a, b] of [[mau, {}], [{}, mau], [mau, mau]]) assert.ok(Array.isArray(mudancasBloqueadas(f, a, b)), f);
 });
 
 console.log(`\n${n} tests passed`);

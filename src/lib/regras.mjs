@@ -351,6 +351,8 @@ const BLOQUEADOS = {
 };
 const valorEm = (obj, campo) => campo.split('.').reduce((x, k) => (x == null ? undefined : x[k]), obj);
 const igual = (a, b) => JSON.stringify(a) === JSON.stringify(b);
+/* A file written by hand may come in another shape: what is not a list has no items (and the rules above say so). */
+const itensDe = (v) => (Array.isArray(v) ? v : []);
 
 /** The locked fields a save would change: [{ caminho, motivo }]. */
 export function mudancasBloqueadas(ficheiro, antes, depois) {
@@ -359,12 +361,12 @@ export function mudancasBloqueadas(ficheiro, antes, depois) {
   for (const c of BLOQUEADOS[tipo] ?? []) if (!igual(valorEm(antes, c), valorEm(depois, c))) out.push({ caminho: c, motivo: 'fixo' });
   if (ficheiro === 'home.json') {
     /* No film is added (the films are cut by hand from the originals): a film item can move or go. */
-    const filmesAntes = new Set((antes?.gallery?.items ?? []).filter((x) => x && x.film).map((x) => x.film));
-    (depois?.gallery?.items ?? []).forEach((x, i) => { if (x && x.film !== undefined && !filmesAntes.has(x.film)) out.push({ caminho: `gallery.items.${i}.film`, motivo: 'filme-novo' }); });
+    const filmesAntes = new Set(itensDe(antes?.gallery?.items).filter((x) => x && x.film).map((x) => x.film));
+    itensDe(depois?.gallery?.items).forEach((x, i) => { if (x && x.film !== undefined && !filmesAntes.has(x.film)) out.push({ caminho: `gallery.items.${i}.film`, motivo: 'filme-novo' }); });
   }
   if (ficheiro === 'reviews.json') {
-    const porId = new Map((antes?.items ?? []).map((x) => [x?.id, x]));
-    (depois?.items ?? []).forEach((x, i) => {
+    const porId = new Map(itensDe(antes?.items).map((x) => [x?.id, x]));
+    itensDe(depois?.items).forEach((x, i) => {
       const a = porId.get(x?.id);
       if (!a) { out.push({ caminho: `items.${i}`, motivo: 'testemunho-novo' }); return; }
       if (!igual(a.example, x?.example)) out.push({ caminho: `items.${i}.example`, motivo: 'testemunho-exemplo' });
