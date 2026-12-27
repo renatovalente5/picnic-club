@@ -197,7 +197,8 @@ if (fs.existsSync(path.join(ROOT, '_site/assets/img'))) test('the panel finds a 
   assert.ok(posters.length > 0);
   for (const nome of [...FOTOS, ...posters]) for (const t of ['miniatura', 'grande']) {
     const f = path.join(ROOT, `_site/assets/painel/${t}-${nome}.webp`);
-    assert.ok(fs.existsSync(f) && fs.statSync(f).size > 500, `${t}-${nome}`);
+    // (a WebP, whatever it weighs: a very plain picture is only a few hundred bytes)
+    assert.ok(fs.existsSync(f) && fs.readFileSync(f).toString('latin1', 0, 12).replace(/^RIFF[\s\S]{4}/, '') === 'WEBP', `${t}-${nome}`);
   }
 });
 
