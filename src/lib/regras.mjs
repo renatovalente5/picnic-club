@@ -166,7 +166,7 @@ export function problemas(ficheiros, { fotos = new Set(), filmes = new Set() } =
     lista(f, h, 'intro.text', 'Texto da apresentação', { max: 6 });
     texto(f, h, 'intro.link.label', 'Ligação da apresentação', { max: 40 });
     const tres = Array.isArray(h.intro?.photos) ? h.intro.photos : [];
-    if (tres.length !== 3) bloqueia(f, 'intro.photos', 'tres', `Fotografias da apresentação: são precisas exactamente 3 (tem ${tres.length}).`);
+    if (tres.length !== 3) bloqueia(f, 'intro.photos', 'tres', `Fotografias da apresentação: são precisas exatamente 3 (tem ${tres.length}).`);
     tres.forEach((n, i) => foto(f, `intro.photos.${i}`, n, `Fotografias da apresentação, a ${i + 1}.ª`));
     texto(f, h, 'experiences.title', 'Título das experiências');
     texto(f, h, 'experiences.text', 'Texto das experiências');
@@ -207,7 +207,7 @@ export function problemas(ficheiros, { fotos = new Set(), filmes = new Set() } =
     lista(f, st, 'story', 'A história', { max: 12 });
     texto(f, st, 'quote', 'Citação', { max: MAX_LONGO });
     const duas = Array.isArray(st.photos) ? st.photos : [];
-    if (duas.length !== 2) bloqueia(f, 'photos', 'duas', `Fotografias: são precisas exactamente 2 (tem ${duas.length}).`);
+    if (duas.length !== 2) bloqueia(f, 'photos', 'duas', `Fotografias: são precisas exatamente 2 (tem ${duas.length}).`);
     duas.forEach((n, i) => foto(f, `photos.${i}`, n, i === 1 ? 'Fotografia da abertura' : 'Fotografia ao lado da história'));
   }
 
